@@ -1,0 +1,17 @@
+CC = gcc
+CFLAGS = -Wall -g
+LIBS = -lncurses -lm
+TARGET = myProgramFromC
+
+all: $(TARGET)
+
+$(TARGET): myProgramFromC.c
+	$(CC) $(CFLAGS) -o $(TARGET) myProgramFromC.c $(LIBS)
+
+run: $(TARGET)
+	./$(TARGET)
+
+clean:
+	rm -f $(TARGET)
+
+.PHONY: all run clean
